@@ -22,7 +22,7 @@ Reference video: Job Simulator, Full Game Walkthrough, No Commentary (99TH VR)
 
 | # | Step | Timestamp | Interaction type | Player input | Requires | Feedback |
 |---|------|-----------|------------------|--------------|----------|----------|
-| 1 | See the order of the food | 33:32 | UI in world | Look / hover at the order ticket | — | Ticket highlights, sound |
+| 1 | See the order of the food | 33:32 | UI in world | Look / hover at the order ticket | 0 | Ticket highlights, sound |
 | 2 | Pick up the food item | 33:48 | Grab & throw | Grip | 1 | Item highlight, sound |
 | 3 | Place the item on the grill and wait until grilled (don't over grill) | 33:51 | Socket / place + Combine / transform | Grip + release, then wait | 2 | Snap sound, colour changes raw → cooked |
 | 4 | Place the cooked item on the tray | 34:09 | Socket / place | Grip + release | 3 (item cooked) | Snap sound, green light, completion sound |
@@ -54,7 +54,7 @@ flowchart TD
 
 | # | Step | Timestamp | Interaction type | Player input | Requires | Feedback |
 |---|------|-----------|------------------|--------------|----------|----------|
-| 1 | Pick up an item from the set to shred | 25:26 | Grab & throw | Grip | — | Item highlight, sound |
+| 1 | Pick up an item from the set to shred | 25:26 | Grab & throw | Grip | 0 | Item highlight, sound |
 | 2 | Put the item into the shredder | 25:32 | Socket / place | Grip + release | 1 | Snap sound, light on |
 | 3 | Pull the lever | 25:30 | Lever, knob, dial | Grip + pull | 2 | Lever click, haptic/sound |
 | 4 | The item is shredded and disappears | [TODO] | Combine / transform | None (machine response) | 3 | Shred sound, item disappears, completion light |
@@ -86,7 +86,7 @@ flowchart TD
 
 | # | Step | Timestamp | Interaction type | Player input | Requires | Feedback |
 |---|------|-----------|------------------|--------------|----------|----------|
-| 1 | Pick up an item from the counter | 1:09:27 | Grab & throw | Grip | — | Item highlight, sound |
+| 1 | Pick up an item from the counter | 1:09:27 | Grab & throw | Grip | 0 | Item highlight, sound |
 | 2 | Place the item in the bag | 1:09:30 | Socket / place | Grip + release | 1 | Snap sound, bag highlight |
 | 3 | Give the customer their bag | 1:10:31 | Socket / place | Grip + release in the hand zone | 2 | Customer reaction, sound |
 | 4 | Press the register button to take the money | 1:10:36 | Press / push | Poke / trigger | 3 | Button press, register sound, completion light |
