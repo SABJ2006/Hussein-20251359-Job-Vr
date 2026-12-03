@@ -1,39 +1,54 @@
-using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
-public class Lever : MonoBehaviour
+[RequireComponent(typeof(XRGrabInteractable))]
+public class SimpleLever : MonoBehaviour
 {
-        public Transform GrabPointLevantarCalha;
+    public float restAngle = 0f;      // lever up
+    public float pulledAngle = 70f;   // lever down (use -70 if it goes the wrong way)
+    public bool springBack = true;    // returns to rest when released
+    public float springSpeed = 8f;
 
-        public float rotationSpeed = 5f; 
+    [Range(0, 1)] public float value; // 0 = rest, 1 = fully pulled
+    public UnityEvent onPulled;       // the action
+    public UnityEvent onReleased;     // lever back at rest
 
-        public Transform initialPos, endPos, porticoPos;
-        public TextMeshProUGUI heightLeftText, heightPorticoText;
-        public float heightLeft, heightPortico;
+    XRGrabInteractable grab;
+    bool pulled;
+    float angle;
 
-        void Update()
-        {
-            if (GrabPointLevantarCalha != null)
-            {
-// 1. Calculate the direction to the target
-                Vector3 direction = GrabPointLevantarCalha.position - transform.position;
-
-// 2. Create the rotation we want to be in (looking at the target)
-                Quaternion targetRotation = Quaternion.LookRotation(direction);
-
-// 3. Smoothly rotate from our current rotation to the target rotation
-                transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
-            }
-
-            heightLeft = (initialPos.position.y - endPos.position.y) / 2;
-            heightLeftText.text = $"{heightLeft:F3}m";
-
-            heightPortico = (porticoPos.position.y - endPos.position.y) / 2;
-            heightPorticoText.text = $"{heightPortico:F3}m";
-        }
-
+    void Awake()
+    {
+        grab = GetComponent<XRGrabInteractable>();
+        grab.trackPosition = false;
+        grab.trackRotation = false;
+        grab.throwOnDetach = false;
+        GetComponent<Rigidbody>().isKinematic = true;
+        angle = restAngle;
     }
 
+    void Update()
+    {
+        if (grab.isSelected)
+        {
+            Vector3 hand = grab.interactorsSelecting[0].GetAttachTransform(grab).position;
+            Transform space = transform.parent;
+            Vector3 local = space ? space.InverseTransformPoint(hand) : hand;
+            local -= transform.localPosition;
+
+            float raw = Mathf.Atan2(local.z, local.y) * Mathf.Rad2Deg;
+            angle = Mathf.Clamp(raw, Mathf.Min(restAngle, pulledAngle), Mathf.Max(restAngle, pulledAngle));
+        }
+        else if (springBack)
+        {
+            angle = Mathf.Lerp(angle, restAngle, 1f - Mathf.Exp(-springSpeed * Time.deltaTime));
+        }
+
+        transform.localRotation = Quaternion.Euler(angle, 0, 0);
+        value = Mathf.InverseLerp(restAngle, pulledAngle, angle);
+
+        if (!pulled && value > 0.9f) { pulled = true; onPulled.Invoke(); }
+        else if (pulled && value < 0.2f) { pulled = false; onReleased.Invoke(); }
+    }
+}
