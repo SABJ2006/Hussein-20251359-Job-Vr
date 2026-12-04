@@ -1,54 +1,100 @@
+// PullHandle: a handle you grab and pull along one axis. It springs back when released.
+// If it was pulled far enough when released, it fires OnActivated (e.g. start the shredder).
+// Pulled too little -> OnReleasedTooEarly. Locked (e.g. nothing inside) -> OnReleasedLocked.
+// Hook the events to your MomentController, sounds and lights in the Inspector.
+
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 [RequireComponent(typeof(XRGrabInteractable))]
-public class SimpleLever : MonoBehaviour
+public class PullHandle : MonoBehaviour
 {
-    public float restAngle = 0f;      // lever up
-    public float pulledAngle = 70f;   // lever down (use -70 if it goes the wrong way)
-    public bool springBack = true;    // returns to rest when released
-    public float springSpeed = 8f;
+    [Header("Tuning")]
+    [Tooltip("Local direction the handle moves when pulled. Try (0,0,-1), (0,0,1), (0,-1,0)...")]
+    [SerializeField] Vector3 pullAxis = new Vector3(0f, 0f, -1f);
+    [SerializeField] float maxPull = 0.15f;             // metres
+    [Range(0.1f, 1f)]
+    [SerializeField] float triggerPercent = 0.8f;       // how far counts as "pulled enough"
+    [SerializeField] float returnSpeed = 0.6f;          // metres per second when released
+    [SerializeField] bool startLocked = false;
 
-    [Range(0, 1)] public float value; // 0 = rest, 1 = fully pulled
-    public UnityEvent onPulled;       // the action
-    public UnityEvent onReleased;     // lever back at rest
+    [Header("Events")]
+    public UnityEvent OnPulledFar;          // while held, passed the threshold (click sound / light)
+    public UnityEvent OnActivated;          // released after a full pull = SUCCESS
+    public UnityEvent OnReleasedTooEarly;   // wrong action: not pulled far enough
+    public UnityEvent OnReleasedLocked;     // wrong action: pulled while locked
 
     XRGrabInteractable grab;
-    bool pulled;
-    float angle;
+    Vector3 startPos;
+    Quaternion startRot;
+    Vector3 axis;
+    float dist;
+    bool held, crossed, locked;
 
     void Awake()
     {
         grab = GetComponent<XRGrabInteractable>();
-        grab.trackPosition = false;
         grab.trackRotation = false;
         grab.throwOnDetach = false;
-        GetComponent<Rigidbody>().isKinematic = true;
-        angle = restAngle;
+        grab.movementType = XRBaseInteractable.MovementType.Instantaneous;
+        if (TryGetComponent(out Rigidbody rb)) { rb.isKinematic = true; rb.useGravity = false; }
+
+        startPos = transform.localPosition;
+        startRot = transform.localRotation;
+        axis = pullAxis.normalized;
+        locked = startLocked;
     }
 
-    void Update()
+    void OnEnable()
     {
-        if (grab.isSelected)
+        grab.selectEntered.AddListener(OnGrab);
+        grab.selectExited.AddListener(OnRelease);
+    }
+
+    void OnDisable()
+    {
+        grab.selectEntered.RemoveListener(OnGrab);
+        grab.selectExited.RemoveListener(OnRelease);
+    }
+
+    void OnGrab(SelectEnterEventArgs args) { held = true; crossed = false; }
+
+    void OnRelease(SelectExitEventArgs args)
+    {
+        held = false;
+        if (locked) OnReleasedLocked.Invoke();
+        else if (crossed) OnActivated.Invoke();
+        else if (dist > 0.01f) OnReleasedTooEarly.Invoke();
+        crossed = false;
+    }
+
+    // Runs after XRI moves the object, so we can clamp it to the rail.
+    void LateUpdate()
+    {
+        Vector3 offset = transform.localPosition - startPos;
+        dist = Mathf.Clamp(Vector3.Dot(offset, axis), 0f, maxPull);
+        if (!held) dist = Mathf.MoveTowards(dist, 0f, returnSpeed * Time.deltaTime);
+
+        transform.localPosition = startPos + axis * dist;
+        transform.localRotation = startRot;
+
+        if (held && !locked && !crossed && dist >= maxPull * triggerPercent)
         {
-            Vector3 hand = grab.interactorsSelecting[0].GetAttachTransform(grab).position;
-            Transform space = transform.parent;
-            Vector3 local = space ? space.InverseTransformPoint(hand) : hand;
-            local -= transform.localPosition;
-
-            float raw = Mathf.Atan2(local.z, local.y) * Mathf.Rad2Deg;
-            angle = Mathf.Clamp(raw, Mathf.Min(restAngle, pulledAngle), Mathf.Max(restAngle, pulledAngle));
+            crossed = true;
+            OnPulledFar.Invoke();
         }
-        else if (springBack)
-        {
-            angle = Mathf.Lerp(angle, restAngle, 1f - Mathf.Exp(-springSpeed * Time.deltaTime));
-        }
+    }
 
-        transform.localRotation = Quaternion.Euler(angle, 0, 0);
-        value = Mathf.InverseLerp(restAngle, pulledAngle, angle);
+    // Call from the MomentController / socket events (e.g. unlock when an item is inside).
+    public void SetLocked(bool value) { locked = value; }
 
-        if (!pulled && value > 0.9f) { pulled = true; onPulled.Invoke(); }
-        else if (pulled && value < 0.2f) { pulled = false; onReleased.Invoke(); }
+    // Call from the Reset button.
+    public void ResetHandle()
+    {
+        held = false; crossed = false; dist = 0f;
+        transform.localPosition = startPos;
+        transform.localRotation = startRot;
     }
 }
