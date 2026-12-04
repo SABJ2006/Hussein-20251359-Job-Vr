@@ -49,7 +49,7 @@ flowchart TD
   - Wrong order (for example putting the food on the tray before it is cooked): dosent get accepted by the tray has to be cooked first .
 - Implementation (sequence controller + scripts): `MomentController` (Common) holds the step list and unlocks each step in order. `StepReporter` on each interactable reports its step index through XRI events. `SlideDoor` (door slides along one axis between limits, latches open, fires `OnOpened` past a serialized distance). `Grill` runs the cook and burn timers. `SocketTagCheck` accepts only the right item on the grill and tray. `Feedback` plays a sound and a colour flash for each step.
 - 
-- Differences from Job Simulator / known issues: Differences from Job Simulator / known issues:
+-  Differences from Job Simulator / known issues:
 - Simplified to one food item instead of multiple ingredients.
 - Uses basic placeholder geometry instead of detailed models.
 
