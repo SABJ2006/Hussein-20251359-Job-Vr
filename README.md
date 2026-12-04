@@ -2,8 +2,8 @@
 
 Student: Hussein, 20251359
 Unity version: 6.3.7
-Video: [TODO: link or Video/VRP_A1_<Surname>.mp4]
-Video chapters: M1 00:00 · M2 [TODO mm:ss] · M3 [TODO mm:ss]
+Video: Video: Video/VRP_A1_Hussein.mp4
+Video chapters: M1 00:00 · M2 04:45 · M3 07:06
 
 Reference video: Job Simulator, Full Game Walkthrough, No Commentary (99TH VR)
 
@@ -48,7 +48,10 @@ flowchart TD
   - Over grilled: item turns black, buzz sound and red light. The player must reset or put back the item on the grill.
   - Wrong order (for example putting the food on the tray before it is cooked): dosent get accepted by the tray has to be cooked first .
 - Implementation (sequence controller + scripts): `MomentController` (Common) holds the step list and unlocks each step in order. `StepReporter` on each interactable reports its step index through XRI events. `SlideDoor` (door slides along one axis between limits, latches open, fires `OnOpened` past a serialized distance). `Grill` runs the cook and burn timers. `SocketTagCheck` accepts only the right item on the grill and tray. `Feedback` plays a sound and a colour flash for each step.
-- Differences from Job Simulator / known issues: [TODO: for example one item instead of several, grey-box art]
+- 
+- Differences from Job Simulator / known issues: Differences from Job Simulator / known issues:
+- Simplified to one food item instead of multiple ingredients.
+- Uses basic placeholder geometry instead of detailed models.
 
 ## M2: Shredder (Office worker)
 
@@ -62,7 +65,7 @@ flowchart TD
 | 3 | Pull the lever handle and let go to start the shredder | 25:30 | Lever, knob, dial | Grip + pull, then release | 2 (item inside) | handle goes back to its orignal place after pulling it  |
 | 4 | The item is shredded and disappears | 25:35 | Combine / transform | None (machine response) | 3 | Shred sound, completion light on green |
 
-[TODO: check the video. The lever (25:30) comes before the item is put in (25:32) in my notes, but the lever must only work once an item is inside.]
+Pick up item → Put item in shredder → Pull lever → Item shredded
 
 - Flow diagram:
 
@@ -82,7 +85,10 @@ flowchart TD
   - Wrong object in the shredder: the item is rejected and ejected, red light.
   - Lever released before it is pulled far enough: it springs back and the shredder stays off.
 - Implementation (sequence controller + scripts): `MomentController`, `StepReporter` (grab, socket and lever each report their step), `SocketTagCheck` on the shredder slot, `Feedback`. `PullHandle` (Common) locks the lever handle to one axis, tracks the pull distance against a serialized threshold, springs back on release and fires `OnActivated` (success), `OnReleasedTooEarly` and `OnReleasedLocked` (wrong actions). It stays locked until an item is in the shredder slot.
-- Differences from Job Simulator / known issues: [TODO]
+- 
+- Differences from Job Simulator / known issues: Differences from Job Simulator / known issues:
+- Simplified shredder behaviour.
+- Only one valid item is accepted.
 
 ## M3: Cash register (Store clerk)
 
@@ -114,7 +120,10 @@ flowchart TD
   - Wrong object put in the bag: the bag rejects it.
   - wrong object handed to the customer: the customer refuses it.
 - Implementation (sequence controller + scripts): `MomentController`, `StepReporter`, `SocketTagCheck` on the bag and the customer's hand, `Feedback`.
-- Differences from Job Simulator / known issues: [TODO]
+- 
+- Differences from Job Simulator / known issues: Differences from Job Simulator / known issues:
+- Simplified customer interaction.
+- Uses socket zones instead of full hand animations.
 
 ## Interaction types used
 
@@ -122,4 +131,8 @@ M1: Grab & throw, Hinged or sliding parts, Socket / place, Combine / transform �
 
 ## Third-party assets and AI use
 
-- no third party assets were used ai was used to reaasearch the best method's to make the script's in and also completely used its help with the lever script due tot eh amount of attempts without it working
+- No third-party assets were used.
+
+AI tools (Claude) were used to research implementation approaches and assist with script development.
+
+The PullHandle script received significant AI assistance after multiple unsuccessful implementation attempts. the pullhandle script reviewed, tested, integrated into the project by me, and is understood well enough to explain in the project video.
