@@ -12,7 +12,7 @@ Reference video: Job Simulator, Full Game Walkthrough, No Commentary (99TH VR)
 1. Open UnityProject/ in Unity 6.3.7
 2. Open Assets/_Project/Scenes/M1_Hussein.unity (also M2_Hussein.unity, M3_Hussein.unity)
 3. Press Play (XR Device Simulator is in the scene) / or build to Quest
-4. Controls: [TODO: XR Device Simulator keys for moving, grab, trigger, and pressing the buttons]
+4. Controls: wasd to move and g to interact with things in the scene
 5. Reset: Reset button in the scene to reset the moment
 
 ## M1: Food making (Gourmet chef)
