@@ -48,10 +48,10 @@ flowchart TD
   - Over grilled: item turns black, buzz sound and red light. The player must reset or put back the item on the grill.
   - Wrong order (for example putting the food on the tray before it is cooked): dosent get accepted by the tray has to be cooked first .
 - Implementation (sequence controller + scripts): `MomentController` (Common) holds the step list and unlocks each step in order. `StepReporter` on each interactable reports its step index through XRI events. `SlideDoor` (door slides along one axis between limits, latches open, fires `OnOpened` past a serialized distance). `Grill` runs the cook and burn timers. `SocketTagCheck` accepts only the right item on the grill and tray. `Feedback` plays a sound and a colour flash for each step.
-- 
+  
 -  Differences from Job Simulator / known issues:
-- Simplified to one food item instead of multiple ingredients.
-- Uses basic placeholder geometry instead of detailed models.
+ Simplified to one food item instead of multiple ingredients.
+  Uses basic placeholder geometry instead of detailed models.
 
 ## M2: Shredder (Office worker)
 
@@ -85,10 +85,10 @@ flowchart TD
   - Wrong object in the shredder: the item is rejected and ejected, red light.
   - Lever released before it is pulled far enough: it springs back and the shredder stays off.
 - Implementation (sequence controller + scripts): `MomentController`, `StepReporter` (grab, socket and lever each report their step), `SocketTagCheck` on the shredder slot, `Feedback`. `PullHandle` (Common) locks the lever handle to one axis, tracks the pull distance against a serialized threshold, springs back on release and fires `OnActivated` (success), `OnReleasedTooEarly` and `OnReleasedLocked` (wrong actions). It stays locked until an item is in the shredder slot.
-- 
-- Differences from Job Simulator / known issues: Differences from Job Simulator / known issues:
-- Simplified shredder behaviour.
-- Only one valid item is accepted.
+  
+-  Differences from Job Simulator / known issues:
+ Simplified shredder behaviour.
+  Only one valid item is accepted.
 
 ## M3: Cash register (Store clerk)
 
@@ -120,10 +120,10 @@ flowchart TD
   - Wrong object put in the bag: the bag rejects it.
   - wrong object handed to the customer: the customer refuses it.
 - Implementation (sequence controller + scripts): `MomentController`, `StepReporter`, `SocketTagCheck` on the bag and the customer's hand, `Feedback`.
-- 
-- Differences from Job Simulator / known issues: Differences from Job Simulator / known issues:
-- Simplified customer interaction.
-- Uses socket zones instead of full hand animations.
+  
+-  Differences from Job Simulator / known issues:
+ Simplified customer interaction.
+ Uses socket zones instead of full hand animations.
 
 ## Interaction types used
 
