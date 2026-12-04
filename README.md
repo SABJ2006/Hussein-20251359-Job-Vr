@@ -2,7 +2,7 @@
 
 Student: Hussein, 20251359
 Unity version: 6.3.7
-Video: Video: Video/VRP_A1_Hussein.mp4
+Video: Video/VRP_A1_Hussein.mp4
 Video chapters: M1 00:00 · M2 04:45 · M3 07:06
 
 Reference video: Job Simulator, Full Game Walkthrough, No Commentary (99TH VR)
