@@ -94,7 +94,7 @@ flowchart TD
 | 1 | Pick up an item from the counter | 1:09:27 | Grab & throw | Grip | 0 | Item highlight, sound |
 | 2 | Place the item in the bag | 1:09:30 | Socket / place | Grip + release | 1 | Snap sound, bag highlight |
 | 3 | Give the customer their bag | 1:10:31 | Socket / place | Grip + release in the hand zone | 2 | Customer reaction, sound |
-| 4 | Press the register button to take the money | 1:10:36 | Press / push | Poke / trigger | 3 | Button press, register sound, completion light |
+| 4 | Press the register button to take the money | 1:10:37 | Press / push | Poke / trigger | 3 | Button press, register sound, completion light |
 
 - Flow diagram:
 
