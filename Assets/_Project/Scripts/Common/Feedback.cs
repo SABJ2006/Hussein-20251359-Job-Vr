@@ -1,3 +1,4 @@
+// Feedback: plays a sound and changes a renderer's colour. Call Play() from a UnityEvent when a step is done.
 using UnityEngine;
 public class Feedback : MonoBehaviour
 {

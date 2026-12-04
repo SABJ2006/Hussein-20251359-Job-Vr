@@ -1,4 +1,8 @@
+// PullHandle: a handle you grab and pull along one axis; it springs back when released.
 
+// Released after a full pull -> OnActivated. Released too early -> OnReleasedTooEarly.
+
+// Released while locked -> OnReleasedLocked.
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.XR.Interaction.Toolkit;
@@ -8,7 +12,6 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 public class PullHandle : MonoBehaviour
 {
     [Header("Tuning")]
-    [Tooltip("Local direction the handle moves when pulled. Try (0,0,-1), (0,0,1), (0,-1,0)...")]
     [SerializeField] Vector3 pullAxis = new Vector3(0f, 0f, -1f);
     [SerializeField] float maxPull = 0.15f;            
     [Range(0.1f, 1f)]

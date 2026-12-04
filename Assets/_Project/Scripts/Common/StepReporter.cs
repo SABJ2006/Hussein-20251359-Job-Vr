@@ -1,3 +1,4 @@
+// StepReporter: put on an interactable. Report() tells the MomentController which step was just done.
 
 using UnityEngine;
 public class StepReporter : MonoBehaviour

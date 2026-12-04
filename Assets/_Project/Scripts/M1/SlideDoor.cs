@@ -1,7 +1,11 @@
 // SlideDoor: a cabinet door you grab and slide along one axis (Hinged or sliding parts).
+
 // It stays where you leave it. Past openedDistance it fires OnOpened (once).
+
 // Put it on the Door object. It adds the XR Grab Interactable itself and uses the colliders
+
 // of the door's children for grabbing. Same grab idea as PullHandle: the door only moves
+
 // by how far your hand moves AFTER the grab.
 
 using UnityEngine;
@@ -16,12 +20,12 @@ public class SlideDoor : MonoBehaviour
     [Header("Tuning")]
     [Tooltip("Local direction the door slides to open. Flip the sign if it goes the wrong way.")]
     [SerializeField] Vector3 slideAxis = new Vector3(1f, 0f, 0f);
-    [SerializeField] float maxSlide = 0.8f;          // world metres
-    [SerializeField] float openedDistance = 0.5f;    // counts as open past this
-    [SerializeField] float closedDistance = 0.05f;   // counts as closed below this
+    [SerializeField] float maxSlide = 0.8f;          
+    [SerializeField] float openedDistance = 0.5f;    
+    [SerializeField] float closedDistance = 0.05f;   
 
     [Header("Events")]
-    public UnityEvent OnOpened;   // success for the step (sound, unlock food...)
+    public UnityEvent OnOpened;   
     public UnityEvent OnClosed;
 
     XRGrabInteractable grab;
@@ -33,7 +37,7 @@ public class SlideDoor : MonoBehaviour
     void Awake()
     {
         grab = GetComponent<XRGrabInteractable>();
-        grab.trackPosition = false;   // we move the door ourselves
+        grab.trackPosition = false;   
         grab.trackRotation = false;
         grab.throwOnDetach = false;
         if (TryGetComponent(out Rigidbody rb)) { rb.isKinematic = true; rb.useGravity = false; }

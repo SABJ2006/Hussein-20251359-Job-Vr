@@ -1,3 +1,6 @@
+// Grill: when an item is placed on it, it cooks raw -> cooked -> burnt using timers, changing the item's colour and tag.
+// Fires events when cooked, burnt, and when the item is removed while cooked.
+
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
