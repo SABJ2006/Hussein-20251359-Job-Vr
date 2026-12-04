@@ -10,7 +10,7 @@ Reference video: Job Simulator, Full Game Walkthrough, No Commentary (99TH VR)
 ## How to test
 
 1. Open UnityProject/ in Unity 6.3.7
-2. Open Assets/_Project/Scenes/M1_FoodMaking.unity (also M2_Shredder.unity, M3_CashRegister.unity)
+2. Open Assets/_Project/Scenes/M1_Hussein.unity (also M2_Hussein.unity, M3_Hussein.unity)
 3. Press Play (XR Device Simulator is in the scene) / or build to Quest
 4. Controls: [TODO: XR Device Simulator keys for moving, grab, trigger, and pressing the buttons]
 5. Reset: Reset button in the scene to reset the moment
@@ -23,7 +23,7 @@ Reference video: Job Simulator, Full Game Walkthrough, No Commentary (99TH VR)
 | # | Step | Timestamp | Interaction type | Player input | Requires | Feedback |
 |---|------|-----------|------------------|--------------|----------|----------|
 | 1 | Pick up the order ticket and read the order | 33:32 | Grab & throw | Grip | 0 | Ticket highlight, sound |
-| 2 | Open the cabinet to get the food | 33:34 | Hinged or sliding parts | Grip + pull the door | 1 | Door creak sound, haptic pulse, food visible |
+| 2 | Open the cabinet to get the food (slide the door open) | 33:34 | Hinged or sliding parts | Grip + slide the door | 1 | Door sound, food unlocked and visible |
 | 3 | Pick up the food item | 33:48 | Grab & throw | Grip | 2 (cabinet open) | Item highlight, sound |
 | 4 | Pull the "Pull Start" handle and release it to start the grill | [TODO mm:ss] | Lever, knob, dial | Grip + pull, then release | 1 | Handle click + haptic pulse, handle springs back, grill light on |
 | 5 | Place the item on the grill and wait until grilled (don't over grill) | 33:51 | Socket / place + Combine / transform | Grip + release, then wait | 3, 4 (grill started) | Snap sound, colour changes raw → cooked |
@@ -53,12 +53,12 @@ flowchart TD
 ```
 
 - Wrong actions handled:
-  - Food grabbed before the cabinet is open: the food is not reachable (cabinet door blocks it).
+  - Food grabbed before the cabinet is open: the food is not reachable (the food is locked until the door is slid open).
   - Handle released before it is pulled far enough: it springs back and the grill stays off.
   - Food placed on the grill before the grill is started: the item does not cook, hint light.
   - Over grilled: item turns black, buzz sound and red light. The player must reset.
   - Wrong order (for example putting the food on the tray before it is cooked): error feedback and the moment restarts.
-- Implementation (sequence controller + scripts): `MomentController` (Common) holds the step list and unlocks each step in order. `StepReporter` on each interactable reports its step index through XRI events. `CabinetDoor` (hinge limits, fires `OnOpened` past a serialized angle). `PullHandle` (Common) locks the handle to one axis, tracks the pull distance against a serialized threshold, springs back on release and fires an `OnStarted` UnityEvent. `Grill` only runs the cook and burn timers after the controller reports the grill started. `SocketTagCheck` accepts only the right item on the grill and tray. `Feedback` plays a sound and a colour flash for each step.
+- Implementation (sequence controller + scripts): `MomentController` (Common) holds the step list and unlocks each step in order. `StepReporter` on each interactable reports its step index through XRI events. `SlideDoor` (door slides along one axis between limits, fires `OnOpened` past a serialized distance). `PullHandle` (Common) locks the handle to one axis, tracks the pull distance against a serialized threshold, springs back on release and fires an `OnStarted` UnityEvent. `Grill` only runs the cook and burn timers after the controller reports the grill started. `SocketTagCheck` accepts only the right item on the grill and tray. `Feedback` plays a sound and a colour flash for each step.
 - Differences from Job Simulator / known issues: [TODO: for example one item instead of several, grey-box art]
 
 ## M2: Shredder (Office worker)
