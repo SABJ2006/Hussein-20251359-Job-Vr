@@ -17,47 +17,61 @@ Reference video: Job Simulator, Full Game Walkthrough, No Commentary (99TH VR)
 
 ## M1: Food making (Gourmet chef)
 
-- Goal / end state: Cook the ordered food item and put it on the tray. The moment ends when the cooked item is on the tray.
+- Goal / end state: Start the grill, cook the ordered food item and put it on the tray. The moment ends when the cooked item is on the tray.
 - Moment timestamp in reference video: 33:32–34:09
 
 | # | Step | Timestamp | Interaction type | Player input | Requires | Feedback |
 |---|------|-----------|------------------|--------------|----------|----------|
-| 1 | See the order of the food | 33:32 | UI in world | Look / hover at the order ticket | — | Ticket highlights, sound |
-| 2 | Pick up the food item | 33:48 | Grab & throw | Grip | 1 | Item highlight, sound |
-| 3 | Place the item on the grill and wait until grilled (don't over grill) | 33:51 | Socket / place + Combine / transform | Grip + release, then wait | 2 | Snap sound, colour changes raw → cooked |
-| 4 | Place the cooked item on the tray | 34:09 | Socket / place | Grip + release | 3 (item cooked) | Snap sound, green light, completion sound |
+| 1 | Pick up the order ticket and read the order | 33:32 | Grab & throw | Grip | 0 | Ticket highlight, sound |
+| 2 | Open the cabinet to get the food | 33:34 | Hinged or sliding parts | Grip + pull the door | 1 | Door creak sound, haptic pulse, food visible |
+| 3 | Pick up the food item | 33:48 | Grab & throw | Grip | 2 (cabinet open) | Item highlight, sound |
+| 4 | Pull the "Pull Start" handle and release it to start the grill | [TODO mm:ss] | Lever, knob, dial | Grip + pull, then release | 1 | Handle click + haptic pulse, handle springs back, grill light on |
+| 5 | Place the item on the grill and wait until grilled (don't over grill) | 33:51 | Socket / place + Combine / transform | Grip + release, then wait | 3, 4 (grill started) | Snap sound, colour changes raw → cooked |
+| 6 | Place the cooked item on the tray | 34:09 | Socket / place | Grip + release | 5 (item cooked) | Snap sound, green light, completion sound |
+
+[TODO: confirm in the video where the pull-start handle happens (before or after picking up the food) and get its timestamp, then fix the order and the Requires column.]
 
 - Flow diagram:
 
 ```mermaid
 flowchart TD
-    A[1 See order] --> B[2 Pick up food]
-    B --> C[3 Place on grill, wait to cook]
-    C -->|removed while cooked| D[4 Place on tray]
-    C -->|left too long| W1[Over grilled: item burns, buzz + red]
+    A[1 Grab order ticket] --> B[2 Open cabinet]
+    B --> C[3 Pick up food]
+    A --> H[4 Pull handle and release: grill starts]
+    C --> G[5 Place on grill, wait to cook]
+    H --> G
+    H -->|released before pulled far enough| W0[Handle springs back, grill stays off]
+    W0 --> H
+    C -->|food on grill before grill started| W3[Item does not cook: hint light]
+    W3 --> H
+    G -->|removed while cooked| D[6 Place on tray]
+    G -->|left too long| W1[Over grilled: item burns, buzz + red]
     W1 --> R[Reset moment]
-    B -->|tray before grill| W2[Wrong order: error feedback]
+    C -->|tray before grill| W2[Wrong order: error feedback]
     W2 --> R
     D --> E[Moment complete]
 ```
 
 - Wrong actions handled:
+  - Food grabbed before the cabinet is open: the food is not reachable (cabinet door blocks it).
+  - Handle released before it is pulled far enough: it springs back and the grill stays off.
+  - Food placed on the grill before the grill is started: the item does not cook, hint light.
   - Over grilled: item turns black, buzz sound and red light. The player must reset.
   - Wrong order (for example putting the food on the tray before it is cooked): error feedback and the moment restarts.
-- Implementation (sequence controller + scripts): `MomentController` (Common) holds the step list and unlocks each step in order. `StepReporter` on each interactable reports its step index through XRI events. `Grill` runs the cook and burn timers. `SocketTagCheck` accepts only the right item on the grill and tray. `Feedback` plays a sound and a colour flash for each step.
+- Implementation (sequence controller + scripts): `MomentController` (Common) holds the step list and unlocks each step in order. `StepReporter` on each interactable reports its step index through XRI events. `CabinetDoor` (hinge limits, fires `OnOpened` past a serialized angle). `PullHandle` (Common) locks the handle to one axis, tracks the pull distance against a serialized threshold, springs back on release and fires an `OnStarted` UnityEvent. `Grill` only runs the cook and burn timers after the controller reports the grill started. `SocketTagCheck` accepts only the right item on the grill and tray. `Feedback` plays a sound and a colour flash for each step.
 - Differences from Job Simulator / known issues: [TODO: for example one item instead of several, grey-box art]
 
 ## M2: Shredder (Office worker)
 
 - Goal / end state: Shred an item. The moment ends when the item has been shredded and disappears.
-- Moment timestamp in reference video: 25:26–25:32 [TODO: confirm the end of the moment]
+- Moment timestamp in reference video: 25:26–25:35
 
 | # | Step | Timestamp | Interaction type | Player input | Requires | Feedback |
 |---|------|-----------|------------------|--------------|----------|----------|
-| 1 | Pick up an item from the set to shred | 25:26 | Grab & throw | Grip | — | Item highlight, sound |
+| 1 | Pick up an item from the set to shred | 25:26 | Grab & throw | Grip | 0 | Item highlight, sound |
 | 2 | Put the item into the shredder | 25:32 | Socket / place | Grip + release | 1 | Snap sound, light on |
 | 3 | Pull the lever | 25:30 | Lever, knob, dial | Grip + pull | 2 | Lever click, haptic/sound |
-| 4 | The item is shredded and disappears | [TODO] | Combine / transform | None (machine response) | 3 | Shred sound, item disappears, completion light |
+| 4 | The item is shredded and disappears | 25:35 | Combine / transform | None (machine response) | 3 | Shred sound, item disappears, completion light |
 
 [TODO: check the video. The lever (25:30) comes before the item is put in (25:32) in my notes, but the lever must only work once an item is inside.]
 
@@ -86,7 +100,7 @@ flowchart TD
 
 | # | Step | Timestamp | Interaction type | Player input | Requires | Feedback |
 |---|------|-----------|------------------|--------------|----------|----------|
-| 1 | Pick up an item from the counter | 1:09:27 | Grab & throw | Grip | — | Item highlight, sound |
+| 1 | Pick up an item from the counter | 1:09:27 | Grab & throw | Grip | 0 | Item highlight, sound |
 | 2 | Place the item in the bag | 1:09:30 | Socket / place | Grip + release | 1 | Snap sound, bag highlight |
 | 3 | Give the customer their bag | 1:10:31 | Socket / place | Grip + release in the hand zone | 2 | Customer reaction, sound |
 | 4 | Press the register button to take the money | 1:10:36 | Press / push | Poke / trigger | 3 | Button press, register sound, completion light |
@@ -113,7 +127,7 @@ flowchart TD
 
 ## Interaction types used
 
-M1: UI in world, Grab & throw, Socket / place, Combine / transform · M2: Grab & throw, Socket / place, Lever, knob, dial, Combine / transform · M3: Grab & throw, Socket / place, Press / push · Total distinct: 6
+M1: Grab & throw, Hinged or sliding parts, Lever, knob, dial, Socket / place, Combine / transform · M2: Grab & throw, Socket / place, Lever, knob, dial, Combine / transform · M3: Grab & throw, Socket / place, Press / push · Total distinct: 6
 
 ## Third-party assets and AI use
 
