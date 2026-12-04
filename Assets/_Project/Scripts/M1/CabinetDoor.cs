@@ -1,13 +1,17 @@
+// CabinetDoor: a hinged door you grab by its handle and swing open.
+// Put this on the door HANDLE (needs XRSimpleInteractable + collider).
+// The door is rotated around a "hinge" pivot object. Fires OnOpened once it passes openedAngle.
+
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
-[RequireComponent(typeof(XRGrabInteractable))]
-public class FridgeDoor : MonoBehaviour
+[RequireComponent(typeof(XRSimpleInteractable))]
+public class CabinetDoor : MonoBehaviour
 {
-     [Header("Setup")]
+    [Header("Setup")]
     [Tooltip("Empty object at the hinge edge. The door mesh and handle are children of it.")]
     [SerializeField] Transform hinge;
     [Tooltip("1 or -1. Flip it if the door opens the wrong way.")]
