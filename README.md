@@ -49,7 +49,7 @@ flowchart TD
   - Over grilled: the item turns black (burnt), a sound plays and the grill button turns red. The player must reset or put the item back on the grill.
   - Burnt item put on the tray: the tray does not let it in and the red light stays on.
   - Raw item put on the tray (before it is cooked): the tray does not accept it (the food has to be cooked first), a wrong-action sound plays and the button turns red.
-- Implementation (sequence controller + scripts): `MomentController` (Common) holds the step list and unlocks each step in order. `StepReporter` on each interactable reports its step index through XRI events. `SlideDoor` (door slides along one axis between limits, latches open, fires `OnOpened` past a serialized distance). `Grill` runs the cook and burn timers. `SocketTagCheck` accepts only the right item on the grill and tray. `Feedback` plays a sound and a colour flash for each step.
+- Implementation (sequence controller + scripts): `MomentController` (Common) holds the step list and unlocks each step in order. `StepReporter` on each interactable reports its step index through XRI events. `SlideDoor` (door slides along one axis between limits, latches open, fires `OnOpened` past a serialized distance). `Grill` runs the cook and burn timers. `SocketTagCheck` accepts only the right item on the grill and tray. `Feedback` plays a sound and a colour flash for most steps.
 - Differences from Job Simulator / known issues:
   - Simplified to one food item instead of multiple ingredients.
   - Uses basic placeholder geometry instead of detailed models.
