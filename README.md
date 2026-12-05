@@ -94,14 +94,14 @@ flowchart TD
 ## M3: Cash register (Store clerk)
 
 - Goal / end state: Bag the item, give the bag to the customer and take the money. The moment ends when the register button has been pressed.
-- Moment timestamp in reference video: 1:09:27–1:10:36
+- Moment timestamp in reference video: 1:09:27–1:10:31
 
 | # | Step | Timestamp | Interaction type | Player input | Requires | Feedback |
 |---|------|-----------|------------------|--------------|----------|----------|
 | 1 | Pick up an item from the counter | 1:09:27 | Grab & throw | Grip | 0 | -- |
 | 2 | Place the item in the bag | 1:09:30 | Socket / place | Grip + release | 1 | Sound plays, customer turns yellow |
 | 3 | Give the customer their bag | 1:10:31 | Socket / place | Grip + release in the hand zone | 2 | Customer stays yellow |
-| 4 | Press the register button to take the money | 1:10:37 | Press / push | Poke / trigger | 3 | Completion sound, customer turns green |
+| 4 | Press the register button to take the money | 1:10:29 | Press / push | Poke / trigger | 3 | Completion sound, customer turns green |
 
 - Flow diagram:
 
