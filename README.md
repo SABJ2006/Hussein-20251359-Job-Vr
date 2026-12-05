@@ -5,7 +5,7 @@ Unity version: 6.3.7
 Video: Video/VRP_A1_Hussein.mp4
 Video chapters: M1 00:00 · M2 04:29 · M3 06:37
 
-Reference video: Job Simulator, Full Game Walkthrough, No Commentary (99TH VR)
+Reference video: [Job Simulator, Full Game Walkthrough, No Commentary (99TH VR)](https://www.youtube.com/watch?v=1KsLr6pQzdo)
 
 ## How to test
 
