@@ -133,9 +133,5 @@ flowchart TD
 M1: Grab & throw, Hinged or sliding parts, Socket / place, Combine / transform · M2: Grab & throw, Socket / place, Lever, knob, dial, Combine / transform · M3: Grab & throw, Socket / place, Press / push · Total distinct: 6
 
 ## Third-party assets and AI use
-
-- SFX were used and there Royalty-free and there from [pixabay ](https://pixabay.com/)
-
-AI tools (Claude) were used to research implementation approaches and assist with scripts development.
-
-The PullHandle script received significant AI assistance after multiple unsuccessful implementation attempts. the pullhandle script reviewed, tested, integrated into the project by me, and is understood well enough to explain in the project video.
+- Sound effects: royalty-free, from [Pixabay](https://pixabay.com/), used for step, wrong-action and completion feedback in M1–M3.
+- AI (Claude): used to research implementation approaches and help with script development. The `PullHandle` script ( used in M2) received significant AI help after several unsuccessful attempts of mine. I reviewed, tested and integrated it, and I explain its funcation in the video.
