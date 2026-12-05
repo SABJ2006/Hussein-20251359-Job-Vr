@@ -103,6 +103,8 @@ flowchart TD
 | 3 | Give the customer their bag | 1:10:31 | Socket / place | Grip + release in the hand zone | 2 | Customer stays yellow |
 | 4 | Press the register button to take the money | 1:10:29 | Press / push | Poke / trigger | 3 | Completion sound, customer turns green |
 
+-Note on order: In the reference video the register is opened by pulling a lever at 1:10:29 before the customer interaction is fully completed, and the money is then collected. In my build, the register button is locked until the bag has been handed to the customer. This means the order is bag item → give bag to customer → press register button, rather than allowing the register interaction earlier. This keeps the dependency (the register can only be used after the customer has received the bag).
+
 - Flow diagram:
 
 ```mermaid
@@ -124,7 +126,7 @@ flowchart TD
 - Differences from Job Simulator / known issues:
   - Simplified customer interaction.
   - Uses socket zones instead of full hand animations.
-  - In the reference the register is opened by pulling a lever (1:10:29). In my build it is a button press.
+  - In the reference video the register is opened by pulling a lever (1:10:29). In my build the register interaction is simplified to a button press and is locked until the customer has received the bag.
 
 ## Interaction types used
 
