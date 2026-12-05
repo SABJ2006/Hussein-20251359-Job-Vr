@@ -65,7 +65,7 @@ flowchart TD
 | 3 | Pull the lever handle and let go to start the shredder | 25:30 | Lever, knob, dial | Grip + pull, then release | 2 (item inside) | handle goes back to its orignal place after pulling it  |
 | 4 | The item is shredded and disappears | 25:35 | Combine / transform | None (machine response) | 3 | Shred sound, completion light on green |
 
-Pick up item → Put item in shredder → Pull lever → Item shredded
+Note on order: in the reference video the lever is pulled (25:30) before the item is put in (25:32). In my build the lever is locked until an item is in the shredder so you cant complete the last step before putting an item in the shredder, so the order is item first, then lever. This keeps the dependency (lever requires item).
 
 - Flow diagram:
 
@@ -133,6 +133,6 @@ M1: Grab & throw, Hinged or sliding parts, Socket / place, Combine / transform �
 
 - No third-party assets were used.
 
-AI tools (Claude) were used to research implementation approaches and assist with script development.
+AI tools (Claude) were used to research implementation approaches and assist with scripts development.
 
 The PullHandle script received significant AI assistance after multiple unsuccessful implementation attempts. the pullhandle script reviewed, tested, integrated into the project by me, and is understood well enough to explain in the project video.
