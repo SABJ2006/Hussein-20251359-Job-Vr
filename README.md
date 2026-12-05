@@ -124,6 +124,7 @@ flowchart TD
 - Differences from Job Simulator / known issues:
   - Simplified customer interaction.
   - Uses socket zones instead of full hand animations.
+  - In the reference the register is opened by pulling a lever (1:10:29). In my build it is a button press.
 
 ## Interaction types used
 
