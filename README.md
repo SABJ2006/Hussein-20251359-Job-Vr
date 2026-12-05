@@ -131,7 +131,7 @@ M1: Grab & throw, Hinged or sliding parts, Socket / place, Combine / transform Â
 
 ## Third-party assets and AI use
 
-- No third-party assets were used.
+- SFX were used and there copyright free and there from [pixabay ](https://pixabay.com/)
 
 AI tools (Claude) were used to research implementation approaches and assist with scripts development.
 
