@@ -18,7 +18,7 @@ Reference video: [Job Simulator, Full Game Walkthrough, No Commentary (99TH VR)]
 ## M1: Food making (Gourmet chef)
 
 - Goal / end state: Cook the ordered food item and put it on the tray. The moment ends when the cooked item is on the tray.
-- Moment timestamp in reference video: 33:32–34:09
+- Moment timestamp in reference video: 33:19–34:09
 
 | # | Step | Timestamp | Interaction type | Player input | Requires | Feedback |
 |---|------|-----------|------------------|--------------|----------|----------|
