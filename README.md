@@ -25,7 +25,7 @@ Reference video: [Job Simulator, Full Game Walkthrough, No Commentary (99TH VR)]
 | 1 | Pick up the order ticket and read the order | 33:19 | Grab & throw | Grip | 0 | -- |
 | 2 | Open the cabinet to get the food (slide the door open) | 33:44 | Hinged or sliding parts | Grip + slide the door | 1 | Door opened, food unlocked and visible |
 | 3 | Pick up the food item | 33:48 | Grab & throw | Grip | 2 (cabinet open) | -- |
-| 4 | Place the item on the grill and wait until grilled (don't over grill) | 33:51 | Socket / place + Combine / transform | Grip + release, then wait | 3 | Item colour changes raw → cooked, cooked sound plays, grill button turns yellow. Left longer: item turns burnt (black), burnt sound plays, button turns red |
+| 4 | Place the item on the grill and wait until grilled (don't over grill) | 33:50 | Socket / place + Combine / transform | Grip + release, then wait | 3 | Item colour changes raw → cooked, cooked sound plays, grill button turns yellow. Left longer: item turns burnt (black), burnt sound plays, button turns red |
 | 5 | Place the cooked item on the tray | 34:09 | Socket / place | Grip + release | 4 (item cooked) | Completion sound, button turns green |
 
 - Flow diagram:
