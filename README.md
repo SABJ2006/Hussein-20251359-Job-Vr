@@ -38,7 +38,6 @@ flowchart TD
     G -->|removed while cooked| D[5 Place on tray]
     G -->|left too long| W1[Over grilled: item turns black, sound, button turns red]
     W1 -->|put back on grill| G
-    W1 --> R[Reset moment]
     W1 -->|burnt item on tray| W3[Tray rejects it: red light stays on]
     C -->|tray before cooked| W2[Tray rejects it: wrong sound, button turns red]
     W2 --> G
