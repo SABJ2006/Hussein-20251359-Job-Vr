@@ -1,6 +1,6 @@
 # VRP A1: Job Simulator Interaction Moments
 
-Student: Hussein, 20251359
+Student: Hussein Taha, 20251359
 Unity version: 6.3.7
 Video: Video/VRP_A1_Hussein.mp4
 Video chapters: M1 00:00 · M2 04:45 · M3 06:53
