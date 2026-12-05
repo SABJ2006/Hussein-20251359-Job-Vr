@@ -39,7 +39,7 @@ flowchart TD
     G -->|left too long| W1[Over grilled: item turns black, sound, button turns red]
     W1 -->|put back on grill| G
     W1 -->|burnt item on tray| W3[Tray rejects it: red light stays on]
-    C -->|tray before cooked| W2[Tray rejects it: wrong sound, button turns red]
+    C -->|tray before cooked| W2[Tray rejects it]
     W2 --> G
     D --> E[Moment complete]
 ```
